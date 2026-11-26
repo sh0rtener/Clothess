@@ -1,3 +1,5 @@
+using System.Net.Mail;
+using System.Text.RegularExpressions;
 using Clothess.Core.Clothes;
 
 namespace Clothess.Core;
@@ -39,5 +41,48 @@ public static class GuardException
     {
         if (Enum.IsDefined(enumType, enumValue))
             throw new CoreException($"Неверно определено значения для типа {name}");
+    }
+
+    public static void ValidatePhone(string phone)
+    {
+        var PhoneRegex = new Regex(
+            @"^(\+7|8)[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$",
+            RegexOptions.Compiled
+        );
+
+        if (string.IsNullOrEmpty(phone))
+            throw new CoreException("Номер телефона заполнен неверно!");
+
+        if (!PhoneRegex.IsMatch(phone))
+            throw new CoreException("Номер телефона заполнен неверно!");
+    }
+
+    public static string FormatPhone(string phone)
+    {
+        ValidatePhone(phone);
+
+        if (phone[0].Equals('8'))
+            phone = "7" + phone[1..];
+        return phone
+            .Trim()
+            .Replace("(", "")
+            .Replace(")", "")
+            .Replace("-", "")
+            .Replace("+", "")
+            .Replace(" ", "");
+    }
+
+    public static void ValidateEmail(string email)
+    {
+        GuardException.ThrowIfStringNullOrEmpty(email, nameof(email));
+        if (new MailAddress(email).Address != email)
+            throw new CoreException("Электронная почта заполнена неверно");
+    }
+
+    public static string FormatEmail(string email)
+    {
+        ValidateEmail(email);
+
+        return email.ToLower().Trim();
     }
 }

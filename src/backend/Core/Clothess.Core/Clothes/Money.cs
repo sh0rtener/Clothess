@@ -8,13 +8,12 @@ public enum Currencies
 
 public sealed class Money : IEquatable<Money>
 {
-    public decimal Cost { get; private set; }
-    public Currencies Currency { get; private set; }
+    public decimal Cost { get; init; }
+    public Currencies Currency { get; init; }
 
-    public Money(decimal cost, Currencies currency)
+    public static Result<Money> Create(decimal cost, Currencies currency)
     {
-        Cost = cost;
-        Currency = currency;
+        return Result<Money>.Success(new Money() { Cost = cost, Currency = currency });
     }
 
     public bool Equals(Money? other)

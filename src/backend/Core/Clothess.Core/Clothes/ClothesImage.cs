@@ -2,14 +2,28 @@ namespace Clothess.Core.Clothes;
 
 public sealed class ClothesImage
 {
-    public Guid Id { get; private set; }
-    public string Url { get; private set; }
-    public int SortOrdering { get; private set; }
+    public Guid Id { get; init; }
+    public string Url { get; init; } = null!;
+    public int SortOrdering { get; init; }
 
-    public ClothesImage(string url, int sortOrdering)
+    public static Result<ClothesImage> Create(Guid id, string url, int sortOrdering)
     {
-        GuardException.ThrowIfStringNullOrEmpty(url, nameof(url));
-        Url = GuardException.FormatString(url);
-        SortOrdering = sortOrdering;
+        try
+        {
+            GuardException.ThrowIfStringNullOrEmpty(url, nameof(url));
+
+            return Result<ClothesImage>.Success(
+                new ClothesImage()
+                {
+                    Id = id,
+                    SortOrdering = sortOrdering,
+                    Url = url,
+                }
+            );
+        }
+        catch (CoreException ex)
+        {
+            return Result<ClothesImage>.Failure(new(ex.Message, null, ex));
+        }
     }
 }
