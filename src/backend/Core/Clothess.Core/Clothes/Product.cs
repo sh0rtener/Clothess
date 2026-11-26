@@ -14,6 +14,8 @@ public sealed class Product : Entity
     public IReadOnlyCollection<ClothesImage> Images => _images;
     public int Stock { get; private set; }
 
+    private Product() { }
+
     public Result<int> AddStocks(int value)
     {
         if (value < 1)

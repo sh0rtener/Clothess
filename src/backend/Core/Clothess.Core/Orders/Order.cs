@@ -13,6 +13,8 @@ public sealed class Order : Entity
     public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
 
+    private Order() { }
+
     public static Result<Order> Create(
         int id,
         OrderStatus status,

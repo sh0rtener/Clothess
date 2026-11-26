@@ -16,6 +16,22 @@ public sealed class Money : IEquatable<Money>
         return Result<Money>.Success(new Money() { Cost = cost, Currency = currency });
     }
 
+    public static Money MinValue()
+    {
+        return Create(0, Currencies.Rub).Value
+            ?? throw new Exception(
+                "Произошла непредвиденная ошибка при создании минимального значения денег"
+            );
+    }
+
+    public static Money MaxValue()
+    {
+        return Create(decimal.MaxValue, Currencies.Rub).Value
+            ?? throw new Exception(
+                "Произошла непредвиденная ошибка при создании максимального значения денег"
+            );
+    }
+
     public bool Equals(Money? other)
     {
         if (other is null)
