@@ -11,6 +11,20 @@ public static class ControllerBaseExtension
         return controllerBase.Ok(response);
     }
 
+    public static BadRequestObjectResult SendBadRequest(
+        this ControllerBase controllerBase,
+        string message
+    )
+    {
+        var response = new ApiResponse<string>()
+        {
+            Message = ApiResponseStatuses.ClientError,
+            Data = message,
+        };
+
+        return controllerBase.BadRequest(response);
+    }
+
     public static OkObjectResult SendOkResult(this ControllerBase controllerBase)
     {
         var response = new ApiResponse() { Message = ApiResponseStatuses.Success };

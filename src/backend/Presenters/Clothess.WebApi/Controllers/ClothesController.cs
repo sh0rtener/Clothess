@@ -1,5 +1,7 @@
+using Clothess.Core;
 using Clothess.UseCases;
 using Clothess.UseCases.Clothes;
+using Clothess.UseCases.Clothes.AddProduct;
 using Clothess.UseCases.Clothes.GetProduct;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,5 +23,19 @@ public sealed class ClothesController(IRequestDispatcher dispatcher) : Controlle
             return this.SendNotFound();
 
         return this.SendOkResult(result);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(ProductDto product, CancellationToken cancellationToken)
+    {
+        var result = await dispatcher.SendAsync<AddProductCommand, Result>(
+            new AddProductCommand(product),
+            cancellationToken
+        );
+
+        if (result.IsFailure && result.Error is not null)
+            return this.SendBadRequest(result.Error.ErrorTitle);
+
+        return this.SendOkResult();
     }
 }

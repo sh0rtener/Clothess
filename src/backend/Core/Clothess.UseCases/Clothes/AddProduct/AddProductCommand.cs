@@ -29,7 +29,7 @@ public sealed class AddProductCommandHandler : IRequestHandler<AddProductCommand
         try
         {
             var productResult = Product.Create(
-                -1,
+                0,
                 request.CreatedValue.Name,
                 request.CreatedValue.Description,
                 request.CreatedValue.Color,

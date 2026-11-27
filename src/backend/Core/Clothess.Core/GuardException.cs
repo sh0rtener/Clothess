@@ -33,13 +33,13 @@ public static class GuardException
         if (money.Cost < 0)
             throw new CoreException("Цена товара не может быть меньше нуля!");
 
-        if (Enum.IsDefined(money.Currency))
+        if (!Enum.IsDefined(money.Currency))
             throw new CoreException("Неверно определена валюта");
     }
 
     public static void ValidateEnums(int enumValue, Type enumType, string name = "value")
     {
-        if (Enum.IsDefined(enumType, enumValue))
+        if (!Enum.IsDefined(enumType, enumValue))
             throw new CoreException($"Неверно определено значения для типа {name}");
     }
 

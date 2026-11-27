@@ -5,15 +5,15 @@ namespace Clothess.UseCases.Clothes;
 
 public sealed class MoneyDto
 {
-    public decimal Cost { get; }
-    public Currencies Currency { get; }
+    public decimal Cost { get; set; }
+    public Currencies Currency { get; set; }
 
     public MoneyDto(Money money)
     {
         Cost = money.Cost;
         Currency = money.Currency;
     }
-
+    public MoneyDto() { }
     public MoneyDto(decimal cost, Currencies currency)
     {
         Cost = cost;

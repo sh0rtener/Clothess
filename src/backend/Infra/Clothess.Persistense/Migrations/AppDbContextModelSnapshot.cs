@@ -27,7 +27,10 @@ namespace Clothess.Persistense.Migrations
             modelBuilder.Entity("Clothess.Core.Clothes.Product", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Color")
                         .HasColumnType("integer");
@@ -61,7 +64,10 @@ namespace Clothess.Persistense.Migrations
             modelBuilder.Entity("Clothess.Core.Orders.Order", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
