@@ -28,6 +28,7 @@ jobs:
           echo "POSTGRES_USER=postgres" >> .env
           echo "POSTGRES_HOST=postgres" >> .env
           echo "POSTGRES_PASSWORD=postgres" >> .env
+          echo 'ConnectionStrings__Default="Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=postgres"' >> .env
 
       - name: Validate compose file
         run: docker compose -f infra/docker-compose.yml config
