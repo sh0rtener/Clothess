@@ -2,7 +2,7 @@ namespace Clothess.Core.Clothes;
 
 public sealed class ClothesImage
 {
-    public Guid Id { get; init; }
+    public Guid Id { get; init; } = Guid.NewGuid();
     public string Url { get; init; } = null!;
     public int SortOrdering { get; init; }
 

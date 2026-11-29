@@ -3,11 +3,11 @@ namespace Clothess.Core.Clothes;
 public sealed record ProductFilter(
     string? Name,
     IEnumerable<ClothesColor>? Colors,
-    IEnumerable<ClothesGender?> Genders,
-    IEnumerable<ClothesSize?> Sizes,
-    IEnumerable<ClothesType?> Types,
-    Money CostFrom,
-    Money CostTo,
+    IEnumerable<ClothesGender>? Genders,
+    IEnumerable<ClothesSize>? Sizes,
+    IEnumerable<ClothesType>? Types,
+    Money? CostFrom,
+    Money? CostTo,
     int Limit,
     int Offset,
     bool ShowEmpty = false

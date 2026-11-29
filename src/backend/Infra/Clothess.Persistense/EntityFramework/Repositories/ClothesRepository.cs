@@ -30,18 +30,21 @@ public sealed class ClothesRepository(AppDbContext context) : IClothesRepository
         if (filter.Types?.Any() == true)
             query = query.Where(x => filter.Types.Contains(x.Type));
 
-        if (filter.CostFrom.Cost > 0)
+        if (filter.CostFrom is not null && filter.CostFrom.Cost > 0)
             query = query.Where(x =>
                 x.Cost.Cost >= filter.CostFrom.Cost && x.Cost.Currency == x.Cost.Currency
             );
 
-        if (filter.CostTo.Cost > 0)
+        if (filter.CostTo?.Cost > 0)
             query = query.Where(x =>
                 x.Cost.Cost <= filter.CostTo.Cost && x.Cost.Currency == filter.CostTo.Currency
             );
 
         if (!filter.ShowEmpty)
             query = query.Where(x => x.Stock > 1);
+
+        if (filter.Name is not null && !string.IsNullOrEmpty(filter.Name))
+            query = query.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
 
         query.OrderByDescending(x => x.Id);
 
