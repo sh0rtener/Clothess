@@ -20,7 +20,7 @@ services:
     env_file:
       - .env
     ports:
-      - 5432:5432
+      - 5433:5433
     
   clothess-webapi1:
     image: clothess-webapi1
@@ -30,5 +30,16 @@ services:
     build:
       context: ../
       dockerfile: src/backend/Presenters/Clothess.WebApi/Dockerfile
+    env_file:
+      - .env
+
+  clothess-webclient:
+    image: clothess-webclient
+    hostname: clothess-webclient
+    container_name: clothess-webclient
+    restart: always
+    build:
+      context: ../
+      dockerfile: src/frontend/Clothess/Dockerfile
     env_file:
       - .env
