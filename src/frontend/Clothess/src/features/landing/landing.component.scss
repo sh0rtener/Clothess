@@ -1,5 +1,9 @@
 @use 'variables' as *;
 
+.main {
+    display: flex;
+    flex-direction: column;
+}
 
 .welcome {
     display: grid;
@@ -34,10 +38,53 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
+
         .welcome__interactive_title {
             h1 {
                 font-size: 100px;
             }
         }
+    }
+}
+
+
+.about {
+    display: grid;
+    grid-template-columns: 50% 50%;
+
+    font-family: $font-primary;
+
+    .about__paragraph {
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about__paragraph_text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            padding: 16px 32px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            z-index: 1;
+        }
+    }
+
+    .about__title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        h1 {
+            font-size: 100px;
+        }
+
     }
 }
