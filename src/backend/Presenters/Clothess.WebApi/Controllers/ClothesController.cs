@@ -3,6 +3,7 @@ using Clothess.Core.Clothes;
 using Clothess.UseCases;
 using Clothess.UseCases.Clothes;
 using Clothess.UseCases.Clothes.AddProduct;
+using Clothess.UseCases.Clothes.AddStocks;
 using Clothess.UseCases.Clothes.GetClothes;
 using Clothess.UseCases.Clothes.GetProduct;
 using Microsoft.AspNetCore.Mvc;
@@ -46,6 +47,24 @@ public sealed class ClothesController(IRequestDispatcher dispatcher) : Controlle
     {
         var result = await dispatcher.SendAsync<AddProductCommand, Result>(
             new AddProductCommand(product),
+            cancellationToken
+        );
+
+        if (result.IsFailure && result.Error is not null)
+            return this.SendBadRequest(result.Error.ErrorTitle);
+
+        return this.SendOkResult();
+    }
+
+    [HttpPatch("stocks")]
+    public async Task<IActionResult> AddStocks(
+        int clothesId,
+        int stocks,
+        CancellationToken cancellationToken
+    )
+    {
+        var result = await dispatcher.SendAsync<AddStocksCommand, Result>(
+            new AddStocksCommand(clothesId, stocks),
             cancellationToken
         );
 
