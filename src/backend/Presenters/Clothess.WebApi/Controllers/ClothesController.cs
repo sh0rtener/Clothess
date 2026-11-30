@@ -1,3 +1,5 @@
+using System.Net.Http.Headers;
+using System.Text;
 using Clothess.Core;
 using Clothess.Core.Clothes;
 using Clothess.UseCases;
@@ -12,7 +14,8 @@ namespace Clothess.WebApi.Controllers;
 
 [ApiController]
 [Route("api/v1/clothes")]
-public sealed class ClothesController(IRequestDispatcher dispatcher) : ControllerBase
+public sealed class ClothesController(IRequestDispatcher dispatcher, IConfiguration configuration)
+    : ControllerBase
 {
     [HttpGet("all")]
     public async Task<IActionResult> Get(
@@ -72,5 +75,50 @@ public sealed class ClothesController(IRequestDispatcher dispatcher) : Controlle
             return this.SendBadRequest(result.Error.ErrorTitle);
 
         return this.SendOkResult();
+    }
+
+    [HttpGet("image/{name}")]
+    public async Task<IActionResult> GetImage(
+        string name,
+        CancellationToken cancellationToken = default
+    )
+    {
+        try
+        {
+            using var client = new HttpClient();
+
+            var username = configuration["Fileserver:Username"];
+            var password = configuration["Fileserver:Password"];
+            var fUrl = configuration["Fileserver:Url"];
+
+            var credentials = Convert.ToBase64String(
+                Encoding.UTF8.GetBytes($"{username}:{password}")
+            );
+
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+                "Basic",
+                credentials
+            );
+
+            var url = $"{fUrl}{Uri.EscapeDataString(name)}";
+            var response = await client.GetAsync(
+                url,
+                HttpCompletionOption.ResponseHeadersRead,
+                cancellationToken
+            );
+
+            if (!response.IsSuccessStatusCode)
+                return StatusCode((int)response.StatusCode);
+
+            var content = await response.Content.ReadAsByteArrayAsync(cancellationToken);
+            var contentType =
+                response.Content.Headers.ContentType?.ToString() ?? "application/octet-stream";
+
+            return File(content, contentType);
+        }
+        catch
+        {
+            return this.NotFound();
+        }
     }
 }
