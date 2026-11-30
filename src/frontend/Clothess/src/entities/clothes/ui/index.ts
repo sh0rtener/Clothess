@@ -1,0 +1,1 @@
+export * from './clothes-card/clothes-card.component';

@@ -17,6 +17,16 @@ builder.Services.AddPersistense(
     }
 );
 builder.Services.AddUseCases();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(
+        "Angular",
+        policy =>
+        {
+            policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+        }
+    );
+});
 
 var app = builder.Build();
 
@@ -32,6 +42,7 @@ using (var scope = app.Services.CreateScope())
     context.Database.Migrate();
 }
 
+app.UseCors("Angular");
 app.MapControllers();
 
 app.Run();

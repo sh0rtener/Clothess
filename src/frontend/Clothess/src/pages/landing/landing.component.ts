@@ -1,13 +1,35 @@
-import { Component } from "@angular/core";
+import { afterNextRender, Component, inject, signal } from "@angular/core";
 import { PrimaryButtonComponent } from "../../shared/ui/button/button.component";
+import { ClothesApiService } from "../../entities/clothes/api/clothes.service";
+import { Clothes } from "../../entities/clothes/model/clothes.model";
+import { ClothesListComponent } from "../../widgets/clothes-list/ui/clothes-list.component";
 
 @Component({
     selector: 'app-landing-page',
     templateUrl: './landing.component.html',
     styleUrl: './landing.component.scss',
-    imports: [PrimaryButtonComponent]
+    imports: [PrimaryButtonComponent, ClothesListComponent]
 })
 
-export class LandingComponent { 
-    
+export class LandingComponent {
+    private readonly clothesApi = inject(ClothesApiService);
+    readonly clothes = signal<Clothes[]>([]);
+
+    constructor() {
+        afterNextRender(() => {
+            this.loadClothes();
+        })
+    }
+
+    private loadClothes() {
+        this.clothesApi.getClothesList({ limit: 10, offset: 0 }).subscribe({
+            next: response => {
+                this.clothes.set(response.data ?? [])
+            },
+            error: e => {
+
+            }
+        })
+    }
+
 }

@@ -1,0 +1,5 @@
+<div class="clothes-list">
+    @for (clothes of clothesList(); track clothes.id) {
+        <app-clothes-card [clothes]="clothes"></app-clothes-card>
+    }
+</div>
