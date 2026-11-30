@@ -1,17 +1,20 @@
+# Build
 FROM node:22-alpine AS build
+
 WORKDIR /app
-COPY src/frontend/Clothess/package*.json .
+
+COPY src/frontend/Clothess/package*.json ./
 RUN npm ci
-COPY src/frontend/Clothess .
+
+COPY src/frontend/Clothess/ ./
 RUN npm run build
 
-FROM node:20-alpine AS runtime
-WORKDIR /app
-COPY --from=build /app/package*.json ./
-COPY --from=build /app/dist ./dist
-RUN npm ci --omit=dev
 
-ENV NODE_ENV=production
-EXPOSE 4000
+# Runtime
+FROM nginx:alpine AS runtime
 
-CMD ["node", "dist/web/server/server.mjs"]
+COPY --from=build /app/dist/ /usr/share/nginx/html/
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

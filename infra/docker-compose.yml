@@ -34,7 +34,7 @@ services:
     env_file:
       - .env
     ports:
-      - 5433:5433
+      - 5432:5432
     
   clothess-webapi1:
     image: clothess-webapi1
