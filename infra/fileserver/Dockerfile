@@ -2,6 +2,6 @@ FROM nginx:1.27-alpine
 
 RUN rm -f /etc/nginx/conf.d/default.conf
 
-RUN mkdir -p /var/www/files && chown -R nginx:nginx /var/www/files && chmod -R 755 /var/www/data
+RUN mkdir -p /var/www/files && chown -R nginx:nginx /var/www/files && chmod -R 755 /var/www/files
 
 EXPOSE 80
