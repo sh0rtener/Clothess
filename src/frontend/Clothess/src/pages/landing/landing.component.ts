@@ -25,6 +25,7 @@ export class LandingComponent {
         this.clothesApi.getClothesList({ limit: 10, offset: 0 }).subscribe({
             next: response => {
                 this.clothes.set(response.data ?? [])
+                console.log(response.data)
             },
             error: e => {
 

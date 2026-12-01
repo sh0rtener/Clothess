@@ -1,3 +1,9 @@
 <div class="clothes-card">
-    <p>{{clothes().name}}</p>
+    <div class="clothes-card__preview">
+        <img src="{{getImageUrl()}}"/>
+    </div>
+    <div class="clothes-card__content">
+        <p class="clothes-card__name">{{clothes().name}}</p>
+        <p class="clothes-card__cost">{{clothes().cost.cost}} {{clothes().cost.currency | currencyPipe}}</p>
+    </div>
 </div>

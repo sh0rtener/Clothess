@@ -1,3 +1,4 @@
+import { environment } from "../../../shared/config/environment";
 import { ClothesColor } from "./clothes-color.model";
 import { ClothesGender } from "./clothes-gender.model";
 import { ClothesImage } from "./clothes-image.model";
@@ -16,4 +17,12 @@ export interface Clothes {
     cost: Money;
     stock: number;
     images: ClothesImage[]
+}
+
+export function getImageUrl(img: ClothesImage) {
+    if (img == null) {
+        return '/images/about-img.jpg';
+    }
+
+    return `${environment.apiUrl}/clothes/image?name=${img.url}`
 }

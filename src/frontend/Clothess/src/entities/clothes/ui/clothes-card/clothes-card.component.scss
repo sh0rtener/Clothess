@@ -1,0 +1,35 @@
+@use 'variables' as *;
+
+.clothes-card {
+    cursor: pointer;
+    padding: 10px;
+    width: 200px;
+    height: auto;
+
+    border: 1px solid #fff;
+
+    .clothes-card__preview {
+        width: 200px;
+        height: 200px;
+
+        img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .clothes-card__content {
+        .clothes-card__name {
+            font-weight: bold;
+
+        }
+    }
+
+    transition: 0.5s;
+}
+
+.clothes-card:hover {
+    background: #fff;
+    color: #000;
+}

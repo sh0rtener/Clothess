@@ -77,7 +77,7 @@ public sealed class ClothesController(IRequestDispatcher dispatcher, IConfigurat
         return this.SendOkResult();
     }
 
-    [HttpGet("image/{name}")]
+    [HttpGet("image")]
     public async Task<IActionResult> GetImage(
         string name,
         CancellationToken cancellationToken = default
