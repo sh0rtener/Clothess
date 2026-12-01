@@ -129,3 +129,38 @@
 
     }
 }
+
+.catalog {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+
+    gap: 10px;
+
+    .catalog__title {
+        text-align: center;
+
+        h1 {
+            font-size: 80px;
+        }
+    }
+
+    .catalog__filter {
+        height: 100px;
+        background: red;
+    }
+
+    .catalog__content {
+        display: flex;
+        flex-direction: column;
+
+        .catalog__content_pagination {
+            button {
+                background: none;
+                font-size: 16px;
+                color: #fff;
+                border: none;
+            }
+        }
+    }
+}

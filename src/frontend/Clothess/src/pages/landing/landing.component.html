@@ -89,7 +89,28 @@
             <h1>КОНТАКТЫ</h1>
         </div>
     </div>
-    <div class="catalog">
-        <app-clothes-list [clothesList]="clothes()"></app-clothes-list>
+    <div class="catalog" id="#catalog">
+        <div class="catalog__title">
+            <h1>КАТАЛОГ ТОВАРОВ</h1>
+        </div>
+        <div class="catalog__filter">
+            фильтр будет тут
+        </div>
+        <div class="catalog__content">
+            <app-clothes-list [clothesList]="clothes()"></app-clothes-list>
+            <nav class="catalog__content_pagination">
+                <button disabled>&laquo;</button>
+
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+
+                <span>...</span>
+
+                <button>10</button>
+
+                <button>&raquo;</button>
+            </nav>
+        </div>
     </div>
 </div>
