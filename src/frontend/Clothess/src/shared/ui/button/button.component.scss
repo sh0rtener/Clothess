@@ -18,7 +18,8 @@ button {
 }
 
 .alternative {
-    background: $background-secondary2;
+    // background: $background-secondary2;
+    background: none;
     color: $color-primary;
 }
 
@@ -33,8 +34,8 @@ button {
 }
 
 .alternative:hover {
-    background: $background-primary;
-    color: $color-primary;
+    background: $color-primary;
+    color: $color-secondary;
 }
 
 

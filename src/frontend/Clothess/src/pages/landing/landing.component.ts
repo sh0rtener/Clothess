@@ -3,12 +3,13 @@ import { PrimaryButtonComponent } from "../../shared/ui/button/button.component"
 import { ClothesApiService } from "../../entities/clothes/api/clothes.service";
 import { Clothes } from "../../entities/clothes/model/clothes.model";
 import { ClothesListComponent } from "../../widgets/clothes-list/ui/clothes-list.component";
+import { ClothesFilter } from "../../widgets/clothes-filter/ui/clothes-filter.component";
 
 @Component({
     selector: 'app-landing-page',
     templateUrl: './landing.component.html',
     styleUrl: './landing.component.scss',
-    imports: [PrimaryButtonComponent, ClothesListComponent]
+    imports: [PrimaryButtonComponent, ClothesListComponent, ClothesFilter]
 })
 
 export class LandingComponent {

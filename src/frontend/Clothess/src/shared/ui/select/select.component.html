@@ -1,0 +1,33 @@
+<div class="input">
+    @if (label()) {
+        <label [for]="id()">
+            {{ label() }}
+        </label>
+    }
+
+    <div class="select-wrapper">
+        <select
+            [id]="id()"
+            [value]="value"
+            [disabled]="disabled() || isDisabled"
+            (change)="onSelect($event)"
+            (blur)="onTouched()">
+
+            <option value="" disabled>
+                {{ placeholder() }}
+            </option>
+
+            @for (option of options(); track option.value) {
+                <option [value]="option.value">
+                    {{ option.label }}
+                </option>
+            }
+        </select>
+    </div>
+
+    @if (control()?.invalid && control()?.touched) {
+        <span class="error">
+            {{ errorMessage() }}
+        </span>
+    }
+</div>

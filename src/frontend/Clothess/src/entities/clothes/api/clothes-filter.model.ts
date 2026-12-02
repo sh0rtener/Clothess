@@ -1,4 +1,9 @@
 import { HttpParams } from "@angular/common/http";
+import { FormControl, FormControlName, FormGroup } from "@angular/forms";
+import { ClothesType } from "../model/clothes-type.model";
+import { ClothesColor } from "../model/clothes-color.model";
+import { ClothesGender } from "../model/clothes-gender.model";
+import { ClothesSize } from "../model/clothes-size.model";
 
 export interface ClothesFilter {
     name?: string;
@@ -35,4 +40,17 @@ export function toHttpParams(filter: ClothesFilter): HttpParams {
     });
 
     return params;
+}
+
+export function createFilterForm() {
+    return new FormGroup({
+        name: new FormControl(''),
+        color: new FormControl<ClothesColor | null>(null),
+        gender: new FormControl<ClothesGender | null>(null),
+        size: new FormControl<ClothesSize | null>(null),
+        type: new FormControl<ClothesType | null>(null),
+        costFrom: new FormControl(''),
+        costTo: new FormControl(''),
+        showEmpty: new FormControl('false')
+    })
 }

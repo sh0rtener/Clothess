@@ -1,0 +1,26 @@
+<div class="clothes-filter">
+    <div class="clothes-filter__title">
+        <h4>ФИЛЬТР</h4>
+        <hr />
+    </div>
+    <form class="clothes-filter__form" [formGroup]="clothesFilterForm" (ngSubmit)="onSubmit()">
+        <div class="clothes-filter__fields">
+            <app-input id="name" type="text" label="Наименование" placeholder="Футболка"
+                formControlName="name"></app-input>
+            <app-select id="color" label="Цвет" placeholder="Все цвета" formControlName="color" [options]="clothesColorOptions"></app-select>
+            <app-select id="gender" label="Пол" placeholder="Все" formControlName="gender" [options]="clothesGenderOptions"></app-select>
+            <app-select id="size" label="Размер" placeholder="Все" formControlName="size" [options]="clothesSizeOptions"></app-select>
+            <app-select id="type" label="Тип одежды" placeholder="Все типы" formControlName="type" [options]="clothesTypeOptions"></app-select>
+            <app-input id="costFrom" label="Цена с" placeholder="0" type="number"
+                formControlName="costFrom"></app-input>
+            <app-input id="costTo" label="Цена по" placeholder="0" type="number" formControlName="costTo"></app-input>
+            <app-select id="showEmpty" label="Показывать не в наличии?" [options]="showEmptyOptions"
+                formControlName="showEmpty"></app-select>
+        </div>
+        <hr />
+        <div class="clothes-filter__interactive">
+            <app-primary-button >Применить</app-primary-button>
+            <app-primary-button type="alternative" (click)="clear()" buttonType="button">Очистить</app-primary-button>
+        </div>
+    </form>
+</div>

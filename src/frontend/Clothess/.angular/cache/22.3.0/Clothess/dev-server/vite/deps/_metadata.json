@@ -1,45 +1,63 @@
 {
-  "hash": "70252fab",
-  "configHash": "d1d63f96",
+  "hash": "d1ea5639",
+  "configHash": "a1f10d49",
   "lockfileHash": "f7c63001",
-  "browserHash": "811b97ae",
+  "browserHash": "2dc60b28",
   "optimized": {
     "@angular/common/http": {
       "src": "../../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "7b9f935a",
+      "fileHash": "fa8e82b4",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "fb331efa",
+      "fileHash": "af5fe6db",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "ed9bebc0",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "1bfb6331",
+      "fileHash": "29f9ea82",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "650fd0ed",
+      "fileHash": "dd033ee8",
       "needsInterop": false
     }
   },
   "chunks": {
+    "_platform_location-chunk-CHR3iWlj": {
+      "file": "_platform_location-chunk-CHR3iWlj.js",
+      "isDynamicEntry": false
+    },
+    "common-DOr7UGG3": {
+      "file": "common-DOr7UGG3.js",
+      "isDynamicEntry": false
+    },
     "core-c11jxyf5": {
       "file": "core-c11jxyf5.js",
       "isDynamicEntry": false
     },
-    "http-LEV4nA_u": {
-      "file": "http-LEV4nA_u.js",
+    "createObject-C3OF14ZI": {
+      "file": "createObject-C3OF14ZI.js",
       "isDynamicEntry": false
     },
-    "platform-browser-h9vD6GUt": {
-      "file": "platform-browser-h9vD6GUt.js",
+    "http-1TsbbddI": {
+      "file": "http-1TsbbddI.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-B2NZLyUi": {
+      "file": "platform-browser-B2NZLyUi.js",
       "isDynamicEntry": false
     }
   }

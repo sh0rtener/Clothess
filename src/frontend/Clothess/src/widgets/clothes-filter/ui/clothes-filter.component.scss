@@ -1,0 +1,26 @@
+@use 'variables' as *;
+
+.clothes-filter {
+    border: 1px solid #fff;
+    padding: 5px 10px;
+
+    form {
+
+        .clothes-filter__fields {
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+
+    }
+
+    .clothes-filter__interactive {
+        display: flex;
+        flex-direction: row;
+        justify-content: end;
+    }
+}
