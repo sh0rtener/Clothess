@@ -6,7 +6,7 @@ import { ClothesGender } from "../model/clothes-gender.model";
 import { ClothesSize } from "../model/clothes-size.model";
 
 export interface ClothesFilter {
-    name?: string;
+    name?: string | undefined;
     colors?: number[];
     genders?: number[];
     sizes?: number[];
