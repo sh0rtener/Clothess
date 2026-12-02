@@ -19,7 +19,7 @@ export class LandingComponent {
 
     readonly pageSize = 5;
     readonly currentPage = signal(1);
-    readonly totalItems = signal(15);
+    readonly totalItems = signal(0);
 
     private readonly activeFilter = signal<ClothesFilter>({
         name: undefined,
@@ -81,6 +81,7 @@ export class LandingComponent {
         }).subscribe({
             next: response => {
                 this.clothes.set(response.data ?? [])
+                this.clothesApi.getClothesListCount(filter).subscribe(x => { this.totalItems.set(x.data || 0) })
             },
             error: e => {
 

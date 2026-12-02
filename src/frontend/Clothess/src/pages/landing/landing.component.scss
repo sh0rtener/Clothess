@@ -153,6 +153,7 @@
     .catalog__content {
         display: flex;
         flex-direction: column;
+        align-items: center;
 
         .catalog__content_pagination {
             button {

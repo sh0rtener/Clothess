@@ -20,6 +20,8 @@ public interface IClothesRepository
         CancellationToken cancellationToken = default
     );
 
+    Task<int> CountAsync(ProductFilter filter, CancellationToken cancellationToken = default);
+
     Task<Product?> GetAsync(int id, CancellationToken cancellationToken = default);
     Task CreateAsync(Product product, CancellationToken cancellationToken = default);
     Task UpdateAsync(int id, Product product, CancellationToken cancellationToken = default);

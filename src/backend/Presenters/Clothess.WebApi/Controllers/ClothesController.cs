@@ -7,6 +7,7 @@ using Clothess.UseCases.Clothes;
 using Clothess.UseCases.Clothes.AddProduct;
 using Clothess.UseCases.Clothes.AddStocks;
 using Clothess.UseCases.Clothes.GetClothes;
+using Clothess.UseCases.Clothes.GetClothesCount;
 using Clothess.UseCases.Clothes.GetProduct;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,6 +26,20 @@ public sealed class ClothesController(IRequestDispatcher dispatcher, IConfigurat
     {
         var result = await dispatcher.SendAsync<GetClothesQuery, IEnumerable<ProductDto>>(
             new GetClothesQuery() { Filter = filter },
+            cancellationToken
+        );
+
+        return this.SendOkResult(result);
+    }
+
+    [HttpGet("all/count")]
+    public async Task<IActionResult> GetCount(
+        [FromQuery] ProductFilter filter,
+        CancellationToken cancellationToken
+    )
+    {
+        var result = await dispatcher.SendAsync<GetClothesCountQuery, int>(
+            new GetClothesCountQuery() { Filter = filter },
             cancellationToken
         );
 

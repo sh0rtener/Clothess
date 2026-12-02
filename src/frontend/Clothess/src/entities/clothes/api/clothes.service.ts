@@ -16,6 +16,10 @@ export class ClothesApiService {
         return this.http.get<ApiResponse<Clothes[]>>(`${this.apiUrl}/all`, { params: toHttpParams(filter) });
     }
 
+    getClothesListCount(filter: ClothesFilter) {
+        return this.http.get<ApiResponse<number>>(`${this.apiUrl}/all/count`, { params: toHttpParams(filter) });
+    }
+
     getClothes(id: number) {
         return this.http.get<ApiResponse<Clothes>>(`${this.apiUrl}/` + id);
     }

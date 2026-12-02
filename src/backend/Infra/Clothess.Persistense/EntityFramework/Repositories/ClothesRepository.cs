@@ -5,6 +5,41 @@ namespace Clothess.Persistense.EntityFramework.Repositories;
 
 public sealed class ClothesRepository(AppDbContext context) : IClothesRepository
 {
+    public Task<int> CountAsync(ProductFilter filter, CancellationToken cancellationToken = default)
+    {
+        var query = context.Products.AsQueryable();
+
+        if (filter.Colors?.Any() == true)
+            query = query.Where(x => filter.Colors.Contains(x.Color));
+
+        if (filter.Genders?.Any() == true)
+            query = query.Where(x => filter.Genders.Contains(x.Gender));
+
+        if (filter.Sizes?.Any() == true)
+            query = query.Where(x => filter.Sizes.Contains(x.Size));
+
+        if (filter.Types?.Any() == true)
+            query = query.Where(x => filter.Types.Contains(x.Type));
+
+        if (filter.CostFrom is not null && filter.CostFrom.Cost > 0)
+            query = query.Where(x =>
+                x.Cost.Cost >= filter.CostFrom.Cost && x.Cost.Currency == x.Cost.Currency
+            );
+
+        if (filter.CostTo?.Cost > 0)
+            query = query.Where(x =>
+                x.Cost.Cost <= filter.CostTo.Cost && x.Cost.Currency == filter.CostTo.Currency
+            );
+
+        if (!filter.ShowEmpty)
+            query = query.Where(x => x.Stock > 1);
+
+        if (filter.Name is not null && !string.IsNullOrEmpty(filter.Name))
+            query = query.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
+
+        return query.CountAsync(cancellationToken);
+    }
+
     public async Task CreateAsync(Product product, CancellationToken cancellationToken = default)
     {
         await context.Products.AddAsync(product, cancellationToken);
