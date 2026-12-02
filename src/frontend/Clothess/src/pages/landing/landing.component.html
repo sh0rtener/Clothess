@@ -94,22 +94,29 @@
             <h1>КАТАЛОГ ТОВАРОВ</h1>
         </div>
         <div class="catalog__filter">
-           <app-clothes-filter (filterChanged)="onFilterChanged($event)"></app-clothes-filter> 
+            <app-clothes-filter (filterChanged)="onFilterChanged($event)"></app-clothes-filter>
         </div>
         <div class="catalog__content">
             <app-clothes-list [clothesList]="clothes()"></app-clothes-list>
             <nav class="catalog__content_pagination">
-                <button disabled>&laquo;</button>
+                <button type="button" [disabled]="currentPage() === 1" (click)="previousPage()">
+                    &laquo;
+                </button>
 
-                <button class="active">1</button>
-                <button>2</button>
-                <button>3</button>
-
+                @for (page of paginationItems(); track $index) {
+                @if (page === '...') {
                 <span>...</span>
+                } @else {
+                <button type="button" [class.active]="currentPage() === page" (click)="changePage(page)">
+                    {{ page }}
+                </button>
+                }
+                }
 
-                <button>10</button>
-
-                <button>&raquo;</button>
+                <button type="button" [disabled]="currentPage() === totalPages() || totalPages() === 0"
+                    (click)="nextPage()">
+                    &raquo;
+                </button>
             </nav>
         </div>
     </div>

@@ -46,9 +46,9 @@ public sealed class ClothesRepository(AppDbContext context) : IClothesRepository
         if (filter.Name is not null && !string.IsNullOrEmpty(filter.Name))
             query = query.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
 
-        query.OrderByDescending(x => x.Id);
+        query = query.OrderByDescending(x => x.Id);
 
-        query.Skip(filter.Offset).Take(filter.Limit);
+        query = query.Skip(filter.Offset).Take(filter.Limit);
 
         return await query.ToListAsync(cancellationToken);
     }
