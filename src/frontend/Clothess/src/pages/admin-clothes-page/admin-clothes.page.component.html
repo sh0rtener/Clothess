@@ -1,0 +1,36 @@
+<admin-panel-wrapper>
+    <div class="admin-clothes">
+        <app-clothes-filter (filterChanged)="onFilterChanged($event)"></app-clothes-filter>
+
+
+        <app-primary-button (click)="showCreateProduct()">Добавить товар</app-primary-button>
+        <app-clothes-list [clothesList]=" clothes()"></app-clothes-list>
+        <nav class="catalog__content_pagination">
+            <button type="button" [disabled]="currentPage() === 1" (click)="previousPage()">
+                &laquo;
+            </button>
+
+            @for (page of paginationItems(); track $index) {
+            @if (page === '...') {
+            <span>...</span>
+            } @else {
+            <button type="button" [class.active]="currentPage() === page" (click)="changePage(page)">
+                {{ page }}
+            </button>
+            }
+            }
+
+            <button type="button" [disabled]="currentPage() === totalPages() || totalPages() === 0"
+                (click)="nextPage()">
+                &raquo;
+            </button>
+        </nav>
+    </div>
+
+    <app-modal title="Добавить товар" [(isActive)]="isCreateProduct">
+        <app-create-product>
+
+        </app-create-product>
+    </app-modal> 
+
+</admin-panel-wrapper>

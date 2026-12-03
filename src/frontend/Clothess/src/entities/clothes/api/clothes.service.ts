@@ -23,4 +23,8 @@ export class ClothesApiService {
     getClothes(id: number) {
         return this.http.get<ApiResponse<Clothes>>(`${this.apiUrl}/` + id);
     }
+
+    createProduct(model: Clothes) {
+        return this.http.post<ApiResponse<object>>(`${this.apiUrl}`, model);
+    }
 }

@@ -1,0 +1,35 @@
+@use 'variables' as *;
+
+.admin-wrapper {
+    display: grid;
+    grid-template-columns: 20% 79%;
+    gap: 10px;
+
+    .admin-wrapper__content {
+        .admin-wrapper__content_sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            height: 99vh;
+
+            border: 1px solid #fff;
+
+            .admin-wrapper__content_sidebar_title {
+                background: #fff;
+                color: #000;
+                text-align: center;
+
+                h1 {
+                    margin: 0;
+                    padding: 0;
+                }
+            }
+        }
+
+    }
+
+    .admin-wrapper__content_content {
+        border: 1px solid #fff;
+        padding: 10px;
+    }
+}

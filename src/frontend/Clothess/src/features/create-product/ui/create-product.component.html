@@ -1,0 +1,18 @@
+<div class="create-product">
+    <form class="create-product__form" [formGroup]="createProductForm" (ngSubmit)="onSubmit()">
+        <app-input id="name" type="text" label="Наименование" placeholder="Футболка" formControlName="name"></app-input>
+        <app-input id="descr" type="text" label="Описание" placeholder="Описание" formControlName="description"></app-input>
+        <app-select id="color" label="Цвет" placeholder="Black" formControlName="color"
+            [options]="clothesColorOptions"></app-select>
+        <app-select id="gender" label="Пол" placeholder="Все" formControlName="gender"
+            [options]="clothesGenderOptions"></app-select>
+        <app-select id="size" label="Размер" placeholder="Все" formControlName="size"
+            [options]="clothesSizeOptions"></app-select>
+        <app-select id="type" label="Тип одежды" placeholder="Все типы" formControlName="type"
+            [options]="clothesTypeOptions"></app-select>
+        <app-input id="cost" label="Цена" placeholder="0" type="number" formControlName="cost"></app-input>
+        <app-input id="stock" label="Остаток" placeholder="0" type="number" formControlName="stock"></app-input>
+        <app-input id="images" label="Изображение" type="file" formControlName="images"></app-input>
+        <app-primary-button>Добавить</app-primary-button>
+    </form>
+</div>

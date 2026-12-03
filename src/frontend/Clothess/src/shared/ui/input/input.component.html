@@ -5,7 +5,7 @@
     </label>
     }
 
-    <input [id]="id()" [type]="type()" [placeholder]="placeholder()" [disabled]="disabled()" [value]="value"
+    <input [id]="id()" [type]="type()" [placeholder]="placeholder()" [disabled]="disabled()" [value]="type() !== 'file' ? (value ?? '') : ''"
         (input)="onInput($event)" (blur)="onTouched()" />
     @if (control()?.invalid && control()?.touched)
     {

@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+.catalog__content_pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    button {
+        min-width: 36px;
+        height: 36px;
+
+        border: 1px solid #858585;
+        background: transparent;
+        color: #fff;
+
+        cursor: pointer;
+
+        &.active {
+            background: #fff;
+            color: #101010;
+        }
+
+        &:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    }
+
+    span {
+        color: #858585;
+    }
+}

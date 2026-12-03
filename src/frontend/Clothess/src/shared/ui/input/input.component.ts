@@ -20,7 +20,7 @@ export class InputComponent implements ControlValueAccessor {
     placeholder = input<string>('');
     id = input.required<string>();
     disabled = input<boolean>();
-    value = ''
+    value: string | File | null = ''
     private cdr = inject(ChangeDetectorRef);
 
 
@@ -30,12 +30,20 @@ export class InputComponent implements ControlValueAccessor {
     onInput(event: Event) {
         const input = event.target as HTMLInputElement;
 
+        if (this.type() === 'file') {
+            const file = input.files?.[0] ?? null;
+
+            this.value = file;
+            this.onChange(file);
+            return;
+        }
+
         this.value = input.value;
         this.onChange(this.value);
     }
 
 
-    private onChange = (value: string) => { };
+    private onChange = (value: string | File | null) => { };
     onTouched = () => { };
     onBlur() {
         this.onTouched();
@@ -46,7 +54,7 @@ export class InputComponent implements ControlValueAccessor {
         this.cdr.markForCheck();
     }
 
-    registerOnChange(fn: (value: string) => void): void {
+    registerOnChange(fn: (value: string | File | null) => void): void {
         this.onChange = fn;
     }
 
