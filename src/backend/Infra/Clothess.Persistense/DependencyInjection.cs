@@ -1,5 +1,6 @@
 ﻿using Clothess.Core;
 using Clothess.Core.Clothes;
+using Clothess.Core.Orders;
 using Clothess.Persistense.EntityFramework;
 using Clothess.Persistense.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,7 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IClothesRepository, ClothesRepository>();
+        services.AddScoped<IOrderRepository, OrderRepository>();
 
         return services;
     }

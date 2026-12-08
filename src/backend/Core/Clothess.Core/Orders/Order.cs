@@ -30,6 +30,18 @@ public sealed class Order : Entity
             GuardException.ThrowIfObjectIsNull(client, nameof(client));
             GuardException.ThrowIfObjectIsNull(address, nameof(address));
 
+            foreach (var product in products)
+            {
+                if (product.Stock <= 0)
+                    return Result<Order>.Failure(
+                        new(
+                            $"Невозможно оформить заказ. Остатки товара {product.Name} закончились",
+                            null,
+                            null
+                        )
+                    );
+            }
+
             return Result<Order>.Success(
                 new Order()
                 {
