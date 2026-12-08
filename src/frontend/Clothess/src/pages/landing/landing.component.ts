@@ -129,4 +129,10 @@ export class LandingComponent {
         this.selectedClothesId.set(id);
     }
 
+    scrollToCatalog() {
+        document.getElementById('#catalog')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
 }
