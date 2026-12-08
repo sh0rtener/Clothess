@@ -1,0 +1,32 @@
+@use 'variables' as *;
+
+.clothes-preview {
+    width: 1000px;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 10px;
+
+    .clothes-preview__info {
+        .clothes-preview__info-img {
+            border: 1px solid #fff;
+            padding: 5px;
+            // width: 300px;
+            // height: 300px;
+
+            height: 400px;
+
+            img {
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .clothes-preview__info-info {
+        }
+    }
+
+    .clothes-preview__description {
+        // text-align: right;
+    }
+}

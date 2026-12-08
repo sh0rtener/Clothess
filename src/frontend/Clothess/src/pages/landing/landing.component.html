@@ -97,7 +97,7 @@
             <app-clothes-filter (filterChanged)="onFilterChanged($event)"></app-clothes-filter>
         </div>
         <div class="catalog__content">
-            <app-clothes-list [clothesList]="clothes()"></app-clothes-list>
+            <app-clothes-list [clothesList]="clothes()" (buttonClick)="showProduct($event)"></app-clothes-list>
             <nav class="catalog__content_pagination">
                 <button type="button" [disabled]="currentPage() === 1" (click)="previousPage()">
                     &laquo;
@@ -118,6 +118,10 @@
                     &raquo;
                 </button>
             </nav>
+
+            <app-modal title="Карточка товара" [(isActive)]="isCardActive">
+                <app-clothes-preview [id]="selectedClothesId()!"></app-clothes-preview>    
+            </app-modal>
         </div>
     </div>
 </div>

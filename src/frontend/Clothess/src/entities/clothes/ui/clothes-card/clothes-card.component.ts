@@ -1,4 +1,4 @@
-import { Component, model } from "@angular/core";
+import { Component, EventEmitter, model, Output } from "@angular/core";
 import { Clothes, getImageUrl } from "../../model/clothes.model";
 import { CurrencyPipe } from "../../model/money-pipe";
 
@@ -10,6 +10,7 @@ import { CurrencyPipe } from "../../model/money-pipe";
 })
 export class ClothesCardComponent {
     clothes = model.required<Clothes>();
+    @Output() buttonClick = new EventEmitter<MouseEvent>();
 
     getImageUrl() {
         let img = this.clothes().images[0];

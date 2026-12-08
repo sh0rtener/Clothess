@@ -1,0 +1,26 @@
+<div class="clothes-preview">
+    @if (clothes(); as item) {
+    <div class="clothes-preview__info">
+        <div class="clothes-preview__info-img">
+            <img src="{{getImageUrl()}}" />
+        </div>
+        <div class="clothes-preview__info-info">
+            <h1>{{item.name || ''}}</h1>
+            <p>Цена: {{item.cost.cost}} {{item.cost.currency | currencyPipe}}</p>
+            <p>Цвет: {{item.color | enumName: ClothesColor}}</p>
+            <p>Пол: {{item.gender | enumName: ClothesGender}}</p>
+            <p>Размер: {{item.size | enumName : ClothesSize}}</p>
+            <p>Тип: {{item.type | enumName : ClothesType}}</p>
+            <p>Осталось {{item.stock}} шт.</p>
+            <app-primary-button>Заказать</app-primary-button>
+        </div>
+    </div>
+    <div class="clothes-preview__description">
+        <h1>Описание</h1>
+        <p>{{item.description}}</p>
+    </div>
+    } @else {
+    <p>Загрузка...</p>
+    }
+
+</div>

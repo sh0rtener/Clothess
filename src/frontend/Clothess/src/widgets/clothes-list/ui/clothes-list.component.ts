@@ -1,4 +1,4 @@
-import { Component, model } from "@angular/core";
+import { Component, EventEmitter, model, output, Output } from "@angular/core";
 import { Clothes } from "../../../entities/clothes/model/clothes.model";
 import { ClothesCardComponent } from "../../../entities/clothes/ui";
 
@@ -10,4 +10,7 @@ import { ClothesCardComponent } from "../../../entities/clothes/ui";
 })
 export class ClothesListComponent {
     clothesList = model.required<Clothes[]>();
+    buttonClick = output<number>();
+    // @Output() buttonClick = new EventEmitter<MouseEvent>();
+
 }

@@ -1,5 +1,5 @@
 <div class="clothes-list">
     @for (clothes of clothesList(); track clothes.id) {
-        <app-clothes-card [clothes]="clothes"></app-clothes-card>
+        <app-clothes-card [clothes]="clothes" (buttonClick)="buttonClick.emit(clothes.id)"></app-clothes-card>
     }
 </div>

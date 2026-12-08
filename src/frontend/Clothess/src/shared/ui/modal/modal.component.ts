@@ -1,4 +1,5 @@
 import { Component, input, model } from "@angular/core";
+import { Clothes } from "../../../entities/clothes/model/clothes.model";
 
 @Component({
     selector: 'app-modal',

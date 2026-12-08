@@ -21,7 +21,7 @@ export interface Clothes {
     images: ClothesImage[]
 }
 
-export function getImageUrl(img: ClothesImage) {
+export function getImageUrl(img: ClothesImage | undefined) {
     if (img == null) {
         return '/images/about-img.jpg';
     }

@@ -5,15 +5,21 @@ import { Clothes } from "../../entities/clothes/model/clothes.model";
 import { ClothesListComponent } from "../../widgets/clothes-list/ui/clothes-list.component";
 import { ClothesFilterComponent } from "../../widgets/clothes-filter/ui/clothes-filter.component";
 import { ClothesFilter } from "../../entities/clothes/api/clothes-filter.model";
+import { ModalComponent } from "../../shared/ui/modal/modal.component";
+import { ClothesPreviewComponent } from "../../entities/clothes/ui/clothes-preview/clothes-preview.component";
 
 @Component({
     selector: 'app-landing-page',
     templateUrl: './landing.component.html',
     styleUrl: './landing.component.scss',
-    imports: [PrimaryButtonComponent, ClothesListComponent, ClothesFilterComponent]
+    imports: [PrimaryButtonComponent, ClothesListComponent, ClothesFilterComponent, ModalComponent, ClothesPreviewComponent]
 })
 
 export class LandingComponent {
+    isCardActive = false;
+    selectedClothesId = signal<number | null>(1);
+    selectedId = 0;
+
     private readonly clothesApi = inject(ClothesApiService);
     readonly clothes = signal<Clothes[]>([]);
 
@@ -115,6 +121,12 @@ export class LandingComponent {
 
     nextPage(): void {
         this.changePage(this.currentPage() + 1);
+    }
+
+    showProduct(id: number) {
+        this.selectedId = id;
+        this.isCardActive = true;
+        this.selectedClothesId.set(id);
     }
 
 }
